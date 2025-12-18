@@ -1,21 +1,14 @@
-/*
-|====================================================================|
-| 1. Variables y Reset Básico |
-|====================================================================|
-*/
 :root{
-  /* Colores */
   --font-sp: "south-park-studios", Impact, "Arial Black", system-ui, Arial, sans-serif;
   --font-body: Arial, sans-serif;
-  --sky: #4fc3c7;          /* Fondo Header */
-  --wood: #7a5a3a;         /* Color Botones Título */
-  --wood-dark:#5c422a;     /* Sombra Botones Título */
-  --ink:#111;              /* Tinta/Texto */
-  --link:#0f3d66;          /* Color de Enlaces */
-  --snow: #f5f7f8;         /* Fondo General Liso */
+  --sky: #4fc3c7;
+  --wood: #7a5a3a;
+  --wood-dark:#5c422a;
+  --ink:#111;
+  --link:#0f3d66;
+  --snow: #f5f7f8;
 }
 
-/* Reset de Box Model y Enlaces */
 * { box-sizing: border-box; }
 html,body { margin:0; padding:0; font-family: Arial, Helvetica, sans-serif; }
 a { color: var(--link); text-decoration: none; }
@@ -23,17 +16,10 @@ a:hover { text-decoration: underline; }
 img { max-width: 100%; height: auto; display: block; }
 ul { list-style: none; margin: 0; padding: 0; }
 
-
-/*
-|====================================================================|
-| 2. Estructura y Estilos de Componentes |
-|====================================================================|
-*/
 .container { width: min(1000px, 92%); margin: 0 auto; }
 main { width: min(1000px, 92%); margin: 20px auto 64px; }
 footer { text-align: center; padding: 24px; color: #666; }
 
-/* --- Tipografía --- */
 h1,h2 { font-family: var(--font-sp); text-align: center; line-height: 1.1; margin: 16px 0 8px; }
 h1,h2, .sp-title { color: #111; display: inline-block; background: var(--wood); border-radius: 6px; }
 
@@ -51,15 +37,13 @@ h2 {
   box-shadow: 0 4px 0 var(--wood-dark);
 }
 
-/* --- Header y Navegación Base --- */
 body { background-color: var(--snow); color: var(--ink); line-height: 1.6; }
 
 header {
     background: linear-gradient(0deg, var(--sky), #67d7db);
     padding: 12px 0 24px;
-    position: sticky; top: 0; z-index: 10; /* Pegajoso */
+    position: sticky; top: 0; z-index: 10;
 }
-
 
 .header-row {
     display: flex;
@@ -69,7 +53,6 @@ header {
     padding: 8px 0;
 }
 
-/* --- Links de Navegación --- */
 .nav ul {
     display: flex;
     gap: 16px;
@@ -87,29 +70,21 @@ header {
 .card {
     padding: 15px;
     border-radius: 8px;
-    text-align: center; /* ESTO CENTRA EL CONTENIDO DE LA TARJETA */}
+    text-align: center; 
+}
 
 .card img {
-    /* REGLAS CLAVE para reducir y centrar la imagen del personaje */
     max-width: 85%; 
     height: auto;
-    margin: 0 auto 10px; /* Centra la imagen y le da espacio abajo */
+    margin: 0 auto 10px; 
     display: block;
     align-content: center;
 }
 
 .card h3.sp-title {
-    /* 1. AGRANDAR EL NOMBRE */
     font-size: clamp(1.4rem, 2.5vw, 1.8rem); 
-    
-    /* 2. CENTRAR EL RELIEVE */
-    /* Como .sp-title es 'inline-block', esto lo centra si el texto no ocupa todo el ancho */
     margin: 10px auto; 
-    
-    /* 3. Ajustar el padding del relieve (opcional) */
     padding: 8px 14px; 
-    
-    /* 4. Asegurar que el relieve sea visible y centrado */
     display: inline-block;
     font-family: var(--font-sp);
 }
@@ -124,189 +99,158 @@ header {
     transform: none;
 }
 
-/* --- Botón Toggle (Hamburguesa) --- */
 .nav-toggle {
     appearance: none; border: 0;
     background: rgba(255,255,255,.75);
     font-size: 1.4rem;
-    padding: .4rem .7rem; /* CORREGIDO: ahora tiene el padding correcto */
+    padding: .4rem .7rem; 
     border-radius: 10px;
     cursor: pointer;
-    display: none; /* Oculto por defecto en desktop */
+    display: none; 
 }
 p{text-align: justify;}
-/*
-|====================================================================|
-| 3. Adaptación a Móvil (<= 760px) |
-|====================================================================|
-*/
+
 @media (max-width: 760px) {
-    /* Mostrar el botón hamburguesa */
     .nav-toggle { display: block; }
     
-    /* Ocultar el menú por defecto en móvil */
     .nav {
         position: absolute;
         left: 0; right: 0;
-        top: 64px; /* Ajuste para que caiga debajo del header */
+        top: 64px; 
         background: rgba(255,255,255,.95);
         border-bottom: 1px solid #e6e6e6;
-        
-        /* Animación inicial: Arriba y transparente */
         transform: translateY(-20px);
         opacity: 0;
         pointer-events: none;
         transition: transform .25s ease, opacity .25s ease;
     }
     
-    /* Estilo de la lista en móvil */
     .nav ul {
         flex-direction: column;
         padding: 12px;
     }
     .nav a { display: block; padding: 10px 12px; margin: 4px 0; }
     
-    /* Clase JS para mostrar el menú */
     .nav.open {
         transform: translateY(0);
         opacity: 1;
         pointer-events: auto;
     }
 
-    /* Ajuste para que la cuadrícula se vea mejor */
     .grid { grid-template-columns: 1fr; }
 }
 
-/*
-|====================================================================|
-| 4. Animaciones (Manteniendo el .reveal) |
-|====================================================================|
-*/
 .reveal, .card { opacity:0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
 .reveal.in, .card.in { opacity:1; transform: none; }
 
-
-
-./*
-|====================================================================|
-| 5. Estilos del Formulario (form-grid) - AJUSTADO |
-|====================================================================|
-*/
 .form-grid{
     display: grid;
-    /* Dos columnas en pantallas grandes, con un espacio de 20px */
     grid-template-columns: 1fr 1fr; 
-    gap: 20px; /* Espacio entre las filas y columnas */
-    padding: 30px; /* Más padding para un look profesional */
+    gap: 20px; 
+    padding: 30px; 
     background-color: #fff;
-    border: 3px solid var(--ink); /* Borde más definido */
+    border: 3px solid var(--ink); 
     border-radius: 8px;
-    max-width: 900px; /* Limita el ancho máximo para que no se estire demasiado */
-    margin: 30px auto; /* Centra el formulario */
+    max-width: 900px; 
+    margin: 30px auto; 
 }
 
 .form-group {
     display: flex;
     flex-direction: column;
-    margin-bottom: 10px; /* Espacio entre grupos de formulario */
+    margin-bottom: 10px; 
 }
 
 .form-group label {
     font-weight: bold;
-    margin-bottom: 8px; /* Más espacio entre label y input */
+    margin-bottom: 8px; 
     color: var(--ink);
-    font-size: 1.1em; /* Labels un poco más grandes */
+    font-size: 1.1em; 
 }
 
-/* Campos de entrada y área de texto */
-.form-group input:not([type="checkbox"]), /* Aplica a todos menos al checkbox */
+.form-group input:not([type="checkbox"]), 
 .form-group select,
 .form-group textarea {
-    padding: 12px; /* Más padding para inputs */
+    padding: 12px; 
     border: 2px solid #ccc;
-    border-radius: 5px; /* Bordes ligeramente más redondeados */
+    border-radius: 5px; 
     font-size: 1rem;
     font-family: Arial, sans-serif;
-    transition: border-color 0.3s, box-shadow 0.3s; /* Transición para un efecto más suave */
-    width: 100%; /* Asegura que ocupen todo el ancho disponible */
-    box-sizing: border-box; /* Incluye padding y borde en el width */
+    transition: border-color 0.3s, box-shadow 0.3s; 
+    width: 100%; 
+    box-sizing: border-box; 
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
     border-color: var(--sky);
-    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5); /* Sombra al enfocar */
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5); 
     outline: none;
 }
 
-/* Campos con error (Retroalimentación) */
 .form-group input.error,
 .form-group select.error,
 .form-group textarea.error {
-    border-color: #e53e3e; /* Rojo más fuerte para error */
-    box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.5); /* Sombra roja para error */
+    border-color: #e53e3e; 
+    box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.5); 
 }
 
 .help-text {
     font-size: 0.85em;
     color: #666;
-    margin-top: 5px; /* Más espacio */
+    margin-top: 5px; 
 }
 
 .full-width {
-    grid-column: 1 / -1; /* Ocupa ambas columnas */
+    grid-column: 1 / -1; 
 }
 
-/* Checkbox */
 .checkbox-group {
-    flex-direction: row; /* Alineación horizontal para checkbox y label */
-    align-items: flex-start; /* Alinea el checkbox arriba si el texto es largo */
-    margin-top: 15px; /* Más espacio antes del checkbox */
+    flex-direction: row; 
+    align-items: flex-start; 
+    margin-top: 15px; 
 }
 .checkbox-group input[type="checkbox"] {
-    width: 24px; /* Checkbox más grande */
+    width: 24px; 
     height: 24px;
-    margin-right: 12px; /* Más espacio entre checkbox y label */
-    flex-shrink: 0; /* Evita que el checkbox se encoja */
+    margin-right: 12px; 
+    flex-shrink: 0; 
 }
 .checkbox-group label {
     font-weight: normal;
     color: var(--ink);
     cursor: pointer;
-    font-size: 0.95em; /* Tamaño de texto para el label del checkbox */
-    line-height: 1.4; /* Espaciado de línea para el texto largo */
+    font-size: 0.95em; 
+    line-height: 1.4; 
 }
 
-/* Mensajes de error */
 .error-message {
-    color: #e53e3e; /* Rojo más fuerte */
+    color: #e53e3e; 
     font-size: 0.85em;
     margin-top: 5px;
     display: none;
 }
 
-/* Botón de envío */
 .submit-button {
     cursor: pointer;
-    font-size: 1.3rem; /* Botón un poco más grande */
-    padding: 15px 25px; /* Más padding */
-    margin-top: 20px; /* Más espacio */
+    font-size: 1.3rem; 
+    padding: 15px 25px; 
+    margin-top: 20px; 
     border: 4px solid var(--wood-dark);
-    box-shadow: 0 5px 0 var(--wood-dark); /* Sombra más pronunciada */
+    box-shadow: 0 5px 0 var(--wood-dark); 
     background-color: var(--wood);
     color: white;
     grid-column: 1 / -1;
     transition: box-shadow 0.1s ease, transform 0.1s ease;
-    border-radius: 8px; /* Bordes redondeados para el botón */
+    border-radius: 8px; 
 }
 
 .submit-button:hover {
     box-shadow: 0 2px 0 var(--wood-dark);
-    transform: translateY(3px); /* Efecto de "clic" más notorio */
+    transform: translateY(3px); 
 }
 
-/* Mensaje del servidor */
 .server-message {
     padding: 10px;
     border-radius: 5px;
@@ -315,14 +259,9 @@ p{text-align: justify;}
     font-weight: bold;
 }
 
-
-/* --- Responsividad del Formulario (se mantiene igual, pero es crucial) --- */
-@media (max-width: 768px) { /* Ajustar breakpoint para tabletas */
+@media (max-width: 768px) { 
     .form-grid {
-        grid-template-columns: 1fr; /* Una sola columna en dispositivos más pequeños */
+        grid-template-columns: 1fr; 
         padding: 20px;
     }
 }
-
-
-
